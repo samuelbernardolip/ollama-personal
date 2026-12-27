@@ -12,9 +12,11 @@ from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("local-cpu-rag")
 
-EMBED_URL = "http://127.0.0"
-EMBED_MODEL = "nomic-embed-text"
-RERANK_URL = "http://localhost:8080/rerank"
+EMBED_URL = os.getenv(
+    "OLLAMA_EMBED_URL", "http://127.0.0.1:11435/api/embeddings"
+)
+EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
+RERANK_URL = os.getenv("RERANK_URL", "http://localhost:8080/rerank")
 
 IGNORE_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", "dist", "build", "target", ".continue"}
 ALLOWED_EXTS = {".py", ".ts", ".tsx", ".js", ".jsx", ".rs", ".go", ".c", ".cpp", ".h", ".java", ".sh", ".yaml", ".yml", ".md"}

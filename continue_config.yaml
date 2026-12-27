@@ -365,9 +365,15 @@ mcpServers:
     command: /home/YOUR_USERNAME/.local/bin/github-models-mcp
     args: []
 
-  # 9. Continue Vector DB & Local Python Reranker MCP Server
-  - name: continue-rag
-    command: /home/YOUR_USERNAME/.local/bin/continue-rag-mcp
+  # 9. Continue Vector DB & Local Python Reranker MCP Server.
+  # Start the MCP stdio server with its dedicated virtualenv; keep this to one
+  # server entry and point embedding requests to the CPU-only Ollama endpoint.
+  - name: Local-CPU-RAG
+    command: /home/YOUR_USERNAME/.continue/mcp-rag/.venv/bin/python
+    args:
+      - /home/YOUR_USERNAME/.continue/mcp-rag/server.py
+    env:
+      OLLAMA_EMBED_URL: http://127.0.0.1:11435/api/embeddings
 
   # 10. GitLab.com (SaaS, GitLab 19.5+) via Native Remote MCP
   - name: gitlab-com
